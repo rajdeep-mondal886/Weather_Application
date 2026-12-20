@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a35">
+  <title>SkyCast | Weather Forecast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkyCast home">
+        <span class="brand-icon">☀</span><span>sky<span class="brand-light">cast</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="live-indicator"><i></i> LIVE WEATHER</span>
+        <button id="unitToggle" class="unit-toggle" type="button" aria-label="Switch temperature unit">°C <span>/</span> °F</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">WEATHER AT A GLANCE</p>
+      <h1>Forecast for <span>anywhere.</span></h1>
+      <p class="intro-copy">Find the weather, plan your day, and stay one step ahead.</p>
+    </section>
+
+    <section class="search-wrap" aria-label="Search for a city">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="input" type="text" placeholder="Search city, country..." autocomplete="off" aria-label="City name" aria-controls="suggestions">
+        <button id="locationBtn" class="location-btn" type="button" title="Use my location" aria-label="Use my current location">◎</button>
+        <button id="btn" class="search-button" type="button">Search <span>→</span></button>
+      </div>
+      <div id="suggestions" class="suggestions" role="listbox" aria-label="City suggestions" hidden></div>
+      <p id="searchHint" class="search-hint">Try a city name like Kolkata, London or Tokyo.</p>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section id="weatherContent" class="weather-content" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RIGHT NOW</p>
+          <h2>Current weather</h2>
+        </div>
+        <p id="updatedAt" class="updated-at"></p>
+      </div>
+
+      <article class="hero-card">
+        <div class="hero-main">
+          <div class="location-line">
+            <span class="pin-icon">⌖</span>
+            <div><h3 id="cityname">Kolkata</h3><p id="country">India</p></div>
+          </div>
+          <p id="localTime" class="local-time">Local time</p>
+          <div class="temperature-row">
+            <div id="citytemp" class="temperature">--°</div>
+            <div class="condition-block">
+              <img id="cityimg" src="" alt="Weather condition">
+              <p id="condition">Loading...</p>
+            </div>
+          </div>
+          <p id="highLow" class="high-low">H: --° &nbsp; L: --°</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun-glow"></div><div class="sun-disc"></div>
+          <div class="cloud cloud-back"></div><div class="cloud cloud-front"></div>
+        </div>
+        <div class="hero-footer">
+          <span>Feels like <strong id="feelsLike">--°</strong></span>
+          <span class="footer-divider"></span>
+          <span id="daySummary">A look at your local conditions</span>
+        </div>
+      </article>
+
+      <section class="details-section">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">WEATHER DETAILS</p><h2>Today's conditions</h2></div>
+        </div>
+        <div class="details-grid">
+          <article class="detail-card"><div class="detail-top"><span class="detail-icon">💧</span><span>HUMIDITY</span></div><strong id="humidity">--%</strong><small>Amount of moisture in the air</small></article>
+          <article class="detail-card"><div class="detail-top"><span class="detail-icon">🌬️</span><span>WIND</span></div><strong id="wind">-- km/h</strong><small id="windDirection">Wind speed</small></article>
+          <article class="detail-card"><div class="detail-top"><span class="detail-icon">☀️</span><span>UV INDEX</span></div><strong id="uv">--</strong><small id="uvText">UV intensity</small></article>
+          <article class="detail-card"><div class="detail-top"><span class="detail-icon">👁️</span><span>VISIBILITY</span></div><strong id="visibility">-- km</strong><small>How far you can see</small></article>
+        </div>
+      </section>
+
+      <section class="forecast-section">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">PLAN AHEAD</p><h2>3-day forecast</h2></div>
+        </div>
+        <div id="forecast" class="forecast-grid"></div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>☀ SkyCast</span><span>Weather data powered by WeatherAPI.com</span>
+    </footer>
+  </main>
+  <script src="./about.js"></script>
+</body>
+</html>
